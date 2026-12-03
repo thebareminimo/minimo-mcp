@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.thebareminimo/minimo",
+  "title": "Minimo",
+  "description": "Email, WhatsApp, SMS campaigns and automations for your business, run from your AI assistant.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.minimo.it/mcp",
+  "repository": {
+    "url": "https://github.com/thebareminimo/minimo-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/thebareminimo/minimo-mcp/main/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.minimo.it/mcp"
+    }
+  ]
+}
