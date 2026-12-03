@@ -1,0 +1,16 @@
+{
+  "name": "minimo",
+  "owner": {
+    "name": "Minimo (The Bare OÜ)",
+    "email": "andrea@minimo.it"
+  },
+  "plugins": [
+    {
+      "name": "minimo",
+      "source": "./",
+      "description": "Run email, WhatsApp and SMS campaigns, automations, contacts and the shared inbox of your Minimo workspace from Claude Code.",
+      "homepage": "https://www.minimo.it/mcp",
+      "category": "productivity"
+    }
+  ]
+}

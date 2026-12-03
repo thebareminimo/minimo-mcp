@@ -83,6 +83,14 @@ Settings → Apps & Connectors → enable **Developer mode** → **Add connector
 }
 ```
 
+### Plugins and extensions
+
+This repository is also a ready-made plugin that only adds the Minimo MCP server (no code runs locally):
+
+- **Claude Code plugin**: `/plugin marketplace add thebareminimo/minimo-mcp`, then `/plugin install minimo@minimo`.
+- **Gemini CLI**: `gemini extensions install https://github.com/thebareminimo/minimo-mcp`
+- **Grok Build**: `.grok-plugin/plugin.json` + `.mcp.json`.
+
 ### Any other client (API key)
 
 Clients that cannot run an OAuth sign-in can send an API key as a header:

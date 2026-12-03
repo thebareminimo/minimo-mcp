@@ -1,0 +1,11 @@
+{
+  "name": "minimo",
+  "version": "1.0.0",
+  "description": "Run email, WhatsApp and SMS campaigns, automations, contacts and the shared inbox of your Minimo workspace from your AI assistant. Connects to Minimo's hosted MCP server (OAuth).",
+  "mcpServers": {
+    "minimo": {
+      "httpUrl": "https://api.minimo.it/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

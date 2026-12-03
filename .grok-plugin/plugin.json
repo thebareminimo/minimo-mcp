@@ -1,0 +1,19 @@
+{
+  "name": "minimo",
+  "version": "1.0.0",
+  "description": "Run email, WhatsApp and SMS campaigns, automations, contacts and the shared inbox of your Minimo workspace from your AI assistant. Connects to Minimo's hosted MCP server (OAuth).",
+  "author": {
+    "name": "Minimo (The Bare OÜ)",
+    "email": "andrea@minimo.it",
+    "url": "https://www.minimo.it"
+  },
+  "homepage": "https://www.minimo.it/mcp",
+  "repository": "https://github.com/thebareminimo/minimo-mcp",
+  "license": "MIT",
+  "keywords": [
+    "minimo",
+    "minimo email",
+    "minimo whatsapp",
+    "minimo automations"
+  ]
+}
