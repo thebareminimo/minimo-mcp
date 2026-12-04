@@ -11,6 +11,10 @@
   <a href="https://www.minimo.it">minimo.it</a>
 </p>
 
+<p align="center">
+  <a href="https://glama.ai/mcp/connectors/io.github.thebareminimo/minimo"><img src="https://glama.ai/mcp/connectors/io.github.thebareminimo/minimo/badges/score.svg" alt="Minimo MCP connector on Glama"></a>
+</p>
+
 ---
 
 [Minimo](https://www.minimo.it) is a customer messaging platform for SaaS and small businesses: email and
