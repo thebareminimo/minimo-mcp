@@ -132,13 +132,25 @@ More things to ask:
 
 ## Safety by design
 
-- **Nothing reaches real contacts without your OK.** Automations and campaigns are created as disabled drafts.
-  The agent is instructed to send only after you say so, and `minimo_campaign_send`, `minimo_sms_send` and
-  `minimo_inbox_reply` first return a preview and send nothing without an explicit `confirm: true`.
-- **Test sends go to you.** `minimo_email_send-test` only sends to your own address.
-- **Consent is enforced.** Marketing sends only reach contacts with marketing consent; opt-outs are honoured.
+- **Drafts first.** Automations and campaigns are created as disabled drafts, and the agent is instructed to send
+  only after you say so. That instruction is not a technical lock.
+- **Tools that require `confirm: true` today.** `minimo_campaign_send` and `minimo_campaign_schedule` refuse to run
+  without `confirm: true`. `minimo_sms_send` and `minimo_inbox_reply` first return a preview and send nothing
+  without `confirm: true`. The agent sets `confirm` itself, so your MCP client's own approval prompt is the human check.
+- **Tools that act immediately.** `minimo_whatsapp_campaign_send-from-template` creates and starts a WhatsApp campaign
+  in a single call (to all contacts when no segment is given), and `minimo_contact_send-email` sends a free-text
+  transactional email at once. Neither asks for `confirm` or shows a preview, and `minimo_automation_set-active`
+  also takes effect at once. They are limited only by the other layers: your account's API key, consent rules,
+  wallet, Meta template approval and tier limits, and delivery guards. If you let agents run unattended,
+  limit who holds the key and what the agent is allowed to call.
+- **Test sends.** `minimo_email_send-test` sends a "[TEST]" copy of a template to up to 5 addresses you give it. It does
+  not check that they are your own.
+- **Consent is enforced on marketing sends.** Marketing campaigns and automation emails only reach contacts with
+  marketing consent; opt-outs are honoured. One-to-one emails (`minimo_contact_send-email`) and test sends are not
+  marketing and do not go through the consent check.
 - **Scoped access.** Every connection is scoped to one workspace. Tools carry MCP annotations
-  (read-only / destructive / idempotent) so clients can auto-approve reads and ask before writes.
+  (read-only / destructive / idempotent) so clients can auto-approve reads and ask before writes. The send tools
+  are annotated as non-destructive, so a client set to auto-approve non-destructive tools would approve them too.
 - **Answers in your language.** The server's instructions tell the agent to reply in the language you write in.
 
 ## Tools
