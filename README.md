@@ -134,15 +134,18 @@ More things to ask:
 
 - **Drafts first.** Automations and campaigns are created as disabled drafts, and the agent is instructed to send
   only after you say so. That instruction is not a technical lock.
-- **Tools that require `confirm: true` today.** `minimo_campaign_send` and `minimo_campaign_schedule` refuse to run
-  without `confirm: true`. `minimo_sms_send` and `minimo_inbox_reply` first return a preview and send nothing
-  without `confirm: true`. The agent sets `confirm` itself, so your MCP client's own approval prompt is the human check.
-- **Tools that act immediately.** `minimo_whatsapp_campaign_send-from-template` creates and starts a WhatsApp campaign
-  in a single call (to all contacts when no segment is given), and `minimo_contact_send-email` sends a free-text
-  transactional email at once. Neither asks for `confirm` or shows a preview, and `minimo_automation_set-active`
-  also takes effect at once. They are limited only by the other layers: your account's API key, consent rules,
-  wallet, Meta template approval and tier limits, and delivery guards. If you let agents run unattended,
-  limit who holds the key and what the agent is allowed to call.
+- **Preview first, then `confirm: true`.** `minimo_campaign_send`, `minimo_whatsapp_campaign_send-from-template`,
+  `minimo_contact_send-email`, `minimo_sms_send` and `minimo_inbox_reply` work in two steps. The first call, without
+  `confirm`, sends and creates nothing and returns a normal (non-error) result with `confirmRequired: true` and a preview
+  of what would go out: the content, the sender, who would receive it (masked, with an audience size for campaigns)
+  and warnings. To send, the agent repeats the same call with `confirm: true`. `minimo_campaign_schedule` has no preview: it refuses to run
+  without `confirm: true`. In `minimo_whatsapp_campaign_send-from-template`, a `segmentId` that is not a segment id is
+  refused (400) when confirmed, instead of sending to all contacts; with no `segmentId` it still sends to all contacts
+  with WhatsApp consent, and the preview warns about it. The agent sets `confirm` itself, so your MCP client's own
+  approval prompt is the human check.
+- **Tools that act immediately.** `minimo_automation_set-active` takes effect at once. It is limited only by the other
+  layers: your account's API key, consent rules, wallet, Meta template approval and tier limits, and delivery guards.
+  If you let agents run unattended, limit who holds the key and what the agent is allowed to call.
 - **Test sends.** `minimo_email_send-test` sends a "[TEST]" copy of a template to up to 5 addresses you give it. It does
   not check that they are your own.
 - **Consent is enforced on marketing sends.** Marketing campaigns and automation emails only reach contacts with
